@@ -16,6 +16,89 @@
   <script src="../../common/js/jquery.js"></script>
   <script>
     // 回答はここに書いてね
-  </script>
+$(function(){
+     
+      // 「ポケモンを探す」後の画面表示
+  let encountHtml =
+  `
+    <p class="name"></p>
+    <div>
+      <img class="img" src="" alt="">
+
+    </div>
+    <div>
+      <button class="btn" id="catch">捕まえる</button>
+      <button class="btn" data-js="reset">逃げる</button>
+    </div>
+  `
+    // $(document).on("click", function(){
+    //   console.log("aaaaa")
+    // });
+    
+    $(document).on('click', '#pokemon_search', function(){ //ランダムなポケモンID
+      // console.log("aaaaa");
+      const pokemonId = Math.floor(Math.random()*150)+1;
+      // console.log("poke", pokemonId)
+      $.ajax({ 
+        url: `https://pokeapi.co/api/v2/pokemon/${pokemonId}`,
+        method: 'GET'
+      })
+      .done(function(res) { 
+       $('#wrapper').html(encountHtml); 
+        $('.img').attr('src',res.sprites.front_default); 
+        
+        
+        
+      // 日本語取得
+      $.ajax({
+        url: res.species.url,
+        method: 'GET',
+      }).done(function(species){
+        console.log();
+        const jpName= species.names.find(name => name.language.name === 'ja').name;
+        $('.name').text(jpName);
+        // console.log("res", res) }
+      }).fail(function(err) { 
+        });
+      });
+    });
+    
+
+       // 「捕まえる」成功時の画面表示
+  let doneHtml =
+  `
+    <p class="name">ゲットしました</p>
+    <div>
+      <img class="img" src="" alt="">
+    </div>
+    <button class="btn" data-js="reset">戻る</button>
+  `
+  $(document).on('click','#catch',function(){ //50％確率成功失敗分岐
+    if(Math.random()<0.5){
+     $('#wrapper').html(doneHtml);  
+    $.ajax({ 
+        url: `https://pokeapi.co/api/v2/item/4`,
+        method: 'GET'
+  }).done(function(res){
+     $('.img').attr('src',res.sprites.default);  //モンスターボールの画像の表示
+  });
+    }else{
+     $('#wrapper').html(failHtml); 
+    }
+  });
+  
+    // 「捕まえる」失敗時の画面表示   
+  let failHtml =
+  `
+    <p class="text">逃げられてしまった...</p>
+    <button class="btn mt" data-js="reset">戻る</button>
+  `
+ $(document).on('click','[data-js="reset"]',function(){
+  $('#wrapper').html(`<button type="button" class="btn search-btn" id="pokemon_search">ポケモンを探す</button>`);
+ });
+}); 
+
+
+</script>
 </body>
 </html>
