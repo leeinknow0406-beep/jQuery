@@ -99,6 +99,23 @@
       // .change() セレクトボックスの値の変更をキャッチする関数
       // $().each(function(index, element){}) DOM要素を1つずつループ処理をする。
       // eachには引数を二つ持たせることができ、第一引数はDOM要素のインデックス番号、第二引数ではDOM要素自体が取得できます
+      function filter(){
+        const value=$('.select').val();
+
+        $('.list').each(function(){
+          const category=$(this).data('.data-category-type');
+      
+          if(value==='all' || value===category){
+            $(this).show();
+          }else{
+            $(this).hide();
+          }  
+          });
+      } 
+       
+    $('.select').change(filter);
+    
+    
     </script>
   </body>
 </html>
